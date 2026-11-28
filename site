@@ -1,0 +1,104 @@
+/* =====================================================================
+   CONFIGURAÇÃO DO SALÃO — este é o ÚNICO arquivo que você precisa editar.
+   Mude apenas o que está entre aspas e os números. Salve e publique.
+   Os dados abaixo são EXEMPLOS: troque todos pelos dados reais.
+   ===================================================================== */
+window.SALAO = {
+
+  /* ---------- 1. DADOS PRINCIPAIS ---------- */
+  nome: "Studio Bela Flor",
+  chamada: "Seu horário de beleza em menos de um minuto",
+  descricao: "Cabelo, unhas, sobrancelhas e maquiagem. Escolha o modelo, o dia e a hora aqui mesmo.",
+
+  // WhatsApp com DDD, só números (o 55 do Brasil na frente). Ex.: "5574999998888"
+  // Deixe "" enquanto estiver testando.
+  whatsapp: "",
+
+  instagram: "",                 // só o usuário, sem @. Ex.: "studiobelaflor"
+  endereco: "Rua Exemplo, 123 - Centro, Sua Cidade",
+  linkMapa: "",                  // cole aqui o link do Google Maps do salão
+
+  // Cole aqui o link da agenda (termina em /exec). Veja o arquivo LEIA-ME.
+  // Vazio = modo demonstração: o pedido vai só pelo WhatsApp.
+  linkAgenda: "",
+
+  /* ---------- 2. CORES ---------- */
+  // Escolha um tema: "rosa", "preto-dourado" ou "verde"
+  tema: "rosa",
+
+  /* ---------- 3. HORÁRIOS ---------- */
+  // 0=domingo, 1=segunda ... 6=sábado. [] = fechado.
+  // Dois períodos = pausa para almoço entre eles.
+  horarios: {
+    0: [],
+    1: [],
+    2: [["09:00", "12:00"], ["13:30", "19:00"]],
+    3: [["09:00", "12:00"], ["13:30", "19:00"]],
+    4: [["09:00", "12:00"], ["13:30", "19:00"]],
+    5: [["09:00", "12:00"], ["13:30", "20:00"]],
+    6: [["08:00", "17:00"]]
+  },
+  folgas: ["2026-12-25", "2027-01-01"],   // datas fechadas, formato ano-mês-dia
+  intervaloMinutos: 30,          // de quanto em quanto tempo aparece um horário
+  antecedenciaHoras: 2,          // mínimo de horas antes para agendar
+  diasNaAgenda: 45,              // quantos dias para frente a cliente pode marcar
+  fusoHorario: "America/Bahia",
+
+  /* ---------- 4. SERVIÇOS ---------- */
+  // id: nome curto sem espaços e sem repetir | minutos: duração | preco: em reais
+  // aPartirDe: true mostra "a partir de" antes do preço
+  categorias: [
+    { id: "cabelo", nome: "Cabelo" },
+    { id: "unhas", nome: "Unhas" },
+    { id: "beleza", nome: "Sobrancelha e make" }
+  ],
+  servicos: [
+    { id: "corte",      categoria: "cabelo", nome: "Corte feminino",          minutos: 60,  preco: 50 },
+    { id: "escova",     categoria: "cabelo", nome: "Escova",                  minutos: 45,  preco: 40,  aPartirDe: true },
+    { id: "hidratacao", categoria: "cabelo", nome: "Hidratação",              minutos: 60,  preco: 60,  aPartirDe: true },
+    { id: "coloracao",  categoria: "cabelo", nome: "Coloração",               minutos: 120, preco: 120, aPartirDe: true },
+    { id: "mechas",     categoria: "cabelo", nome: "Mechas e luzes",          minutos: 180, preco: 220, aPartirDe: true },
+    { id: "manicure",   categoria: "unhas",  nome: "Manicure",                minutos: 40,  preco: 25 },
+    { id: "pedicure",   categoria: "unhas",  nome: "Pedicure",                minutos: 40,  preco: 30 },
+    { id: "pemao",      categoria: "unhas",  nome: "Pé e mão",                minutos: 80,  preco: 50 },
+    { id: "gel",        categoria: "unhas",  nome: "Alongamento em gel",      minutos: 120, preco: 130 },
+    { id: "sobrancelha",categoria: "beleza", nome: "Design de sobrancelha",   minutos: 30,  preco: 30 },
+    { id: "henna",      categoria: "beleza", nome: "Sobrancelha com henna",   minutos: 45,  preco: 45 },
+    { id: "make",       categoria: "beleza", nome: "Maquiagem social",        minutos: 60,  preco: 120 },
+    { id: "penteado",   categoria: "cabelo", nome: "Penteado",                minutos: 60,  preco: 90,  aPartirDe: true }
+  ],
+
+  /* ---------- 5. PROFISSIONAIS ---------- */
+  // atende: categorias que a pessoa faz | dias: dias da semana em que trabalha
+  profissionais: [
+    { id: "ana",   nome: "Ana",   funcao: "Cabeleireira e colorista",     atende: ["cabelo"],            dias: [2,3,4,5,6] },
+    { id: "bia",   nome: "Bia",   funcao: "Manicure e sobrancelhas",      atende: ["unhas", "beleza"],   dias: [2,3,4,5,6] },
+    { id: "carla", nome: "Carla", funcao: "Cabelo, penteado e maquiagem", atende: ["cabelo", "beleza"],  dias: [3,4,5,6] }
+  ],
+
+  /* ---------- 6. MODELOS (galeria) ---------- */
+  // Para usar FOTO sua: coloque a imagem na pasta "fotos" e acrescente
+  // foto: "fotos/nome-da-foto.jpg"  no modelo. Sem foto, aparece o desenho.
+  // servico: id do serviço que será escolhido ao tocar em "Quero este"
+  modelos: [
+    { nome: "Morena iluminada",     categoria: "cabelo", servico: "mechas",      desenho: "ondas",    cores: ["#3b2318", "#8a5a34", "#d2a46b"] },
+    { nome: "Loiro mel",            categoria: "cabelo", servico: "coloracao",   desenho: "ondas",    cores: ["#9a6a2f", "#d8a85a", "#f3d79b"] },
+    { nome: "Ruivo cobre",          categoria: "cabelo", servico: "coloracao",   desenho: "liso",     cores: ["#6e2412", "#b5451f", "#e57f45"] },
+    { nome: "Long bob",             categoria: "cabelo", servico: "corte",       desenho: "curto",    cores: ["#17100e", "#3a2a25", "#6d514a"] },
+    { nome: "Cachos definidos",     categoria: "cabelo", servico: "hidratacao",  desenho: "cachos",   cores: ["#1f120c", "#4a2c1c", "#8b5a3a"] },
+    { nome: "Francesinha clássica", categoria: "unhas",  servico: "manicure",    desenho: "francesa", cores: ["#efc4bb", "#fffdf9"] },
+    { nome: "Vermelho clássico",    categoria: "unhas",  servico: "manicure",    desenho: "lisa",     cores: ["#b30f2b"] },
+    { nome: "Degradê rosé",         categoria: "unhas",  servico: "gel",         desenho: "degrade",  cores: ["#f6d4d6", "#c2527a"] },
+    { nome: "Glitter dourado",      categoria: "unhas",  servico: "gel",         desenho: "glitter",  cores: ["#d9b29c", "#f6d67a"] },
+    { nome: "Florzinha delicada",   categoria: "unhas",  servico: "pemao",       desenho: "flor",     cores: ["#e9bfc9", "#ffffff"] },
+    { nome: "Sobrancelha natural",  categoria: "beleza", servico: "sobrancelha", desenho: "olhar",    cores: ["#4a2f22", "#d9a48f"] },
+    { nome: "Make de festa",        categoria: "beleza", servico: "make",        desenho: "olhar",    cores: ["#1d1210", "#8e3f6e"] }
+  ],
+
+  /* ---------- 7. DÚVIDAS FREQUENTES ---------- */
+  duvidas: [
+    { p: "Como remarco ou cancelo?", r: "Abra \"Meus horários\" neste mesmo celular ou chame o salão no WhatsApp. Pedimos aviso com pelo menos 3 horas de antecedência." },
+    { p: "Posso atrasar?", r: "Há tolerância de 10 minutos. Depois disso o atendimento pode ser reduzido ou remarcado." },
+    { p: "Quais são as formas de pagamento?", r: "Pix, dinheiro e cartão. O pagamento é feito no salão, depois do atendimento." }
+  ]
+};
